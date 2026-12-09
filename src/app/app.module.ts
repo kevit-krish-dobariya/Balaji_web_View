@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { OtpAuthComponent } from './components/otp-auth/otp-auth.component';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { AuthService } from './services/auth.service';
 
@@ -15,7 +16,7 @@ function decryptUrlParamsInitializer(
 }
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, OtpAuthComponent],
   imports: [BrowserModule, AppRoutingModule, HttpClientModule],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },

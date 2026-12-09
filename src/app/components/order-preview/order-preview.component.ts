@@ -119,11 +119,10 @@ export class OrderPreviewComponent implements OnInit {
     this.consentChecked = false;
   }
 
+  // Carries the link's aK7mQ2xP param along, so any URL the user copies
+  // still opens the same link (and never exposes the phone number).
   private navigateToOrder(): void {
-    const contactNumber = this.authService.contactNumber;
-    this.router.navigate(['/order'], {
-      queryParams: contactNumber ? { contactNumber } : {},
-    });
+    this.router.navigate(['/order'], { queryParamsHandling: 'preserve' });
   }
 
   confirmSubmit(): void {

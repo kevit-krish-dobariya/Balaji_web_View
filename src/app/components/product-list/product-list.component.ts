@@ -7,7 +7,6 @@ import {
 import { combineLatest } from 'rxjs';
 import { Router } from '@angular/router';
 import { OrderService } from '../../services/order.service';
-import { AuthService } from '../../services/auth.service';
 import { ProductGroup } from '../../models/product-group.model';
 
 // How many product cards (and their videos/images) are instantiated up
@@ -38,15 +37,13 @@ export class ProductListComponent {
   constructor(
     public orderService: OrderService,
     private router: Router,
-    private authService: AuthService,
     private cdr: ChangeDetectorRef,
   ) {}
 
+  // Carries the link's aK7mQ2xP param along, so any URL the user copies
+  // still opens the same link (and never exposes the phone number).
   showPreview(): void {
-    const contactNumber = this.authService.contactNumber;
-    this.router.navigate(['/preview'], {
-      queryParams: contactNumber ? { contactNumber } : {},
-    });
+    this.router.navigate(['/preview'], { queryParamsHandling: 'preserve' });
   }
 
   groupTrackBy(_index: number, group: ProductGroup): string {

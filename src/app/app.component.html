@@ -19,6 +19,9 @@
       </p>
     </div>
 
+    <!-- Auth: phone users confirm their number via OTP first -->
+    <app-otp-auth *ngIf="vm.authState === 'otp'"></app-otp-auth>
+
     <!-- Auth: authorized -->
     <ng-container *ngIf="vm.authState === 'authorized'">
       <div class="toast-message" [class.toast-visible]="vm.toastVisible">

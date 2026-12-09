@@ -10,6 +10,7 @@
   border-bottom: 3px solid #ffc107;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -17,6 +18,7 @@
 
 .preview-header h2 {
   margin: 0;
+  white-space: nowrap;
   color: #1565c0;
   font-size: 22px;
   font-weight: 800;
@@ -127,7 +129,20 @@
 }
 
 .preview-table-wrap {
-  overflow: visible;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  box-shadow:
+    0 6px 28px rgba(21, 101, 192, 0.1),
+    0 1.5px 6px rgba(0, 0, 0, 0.06);
+  border: 1.5px solid #dce8fb;
+}
+
+:host-context(.dark) .preview-table-wrap {
+  border-color: #2e2e2e;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .preview-table {
@@ -136,17 +151,24 @@
   border-collapse: separate;
   border-spacing: 0;
   font-size: 13px;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow:
-    0 6px 28px rgba(21, 101, 192, 0.1),
-    0 1.5px 6px rgba(0, 0, 0, 0.06);
-  border: 1.5px solid #dce8fb;
 }
 
-:host-context(.dark) .preview-table {
-  border-color: #2e2e2e;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+/* Product name stays pinned on the left while the numbers scroll under it.
+   Sticky cells need a solid background, so they inherit the row's. */
+.preview-table thead th:nth-child(2),
+.preview-table td.preview-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.preview-table thead th:nth-child(2) {
+  z-index: 2;
+  background: linear-gradient(135deg, #1251a3, #1976d2);
+}
+
+.preview-table td.preview-name {
+  background: inherit;
 }
 
 .preview-table th,
@@ -185,6 +207,7 @@
 
 .preview-table tbody tr {
   transition: background 0.15s;
+  background: #ffffff;
 }
 
 .preview-table tbody tr:hover {
@@ -332,6 +355,51 @@
 
 .preview-cards {
   display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .preview-page {
+    padding: 24px 16px 60px;
+  }
+
+  .preview-header h2 {
+    font-size: 20px;
+  }
+
+  .preview-totals {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .preview-table th,
+  .preview-table td {
+    padding: 9px 8px;
+  }
+
+  /* "TOTAL PKTS", "TAXABLE AMT" etc. may break onto two lines here. */
+  .preview-table thead th {
+    white-space: normal;
+    font-size: 10.5px;
+    letter-spacing: 0.3px;
+    padding: 10px 8px;
+  }
+
+  .preview-table tfoot td {
+    padding: 11px 8px;
+  }
+
+  .preview-table tfoot td.footer-total {
+    font-size: 13px;
+  }
+
+  /* Let columns size to their content instead of the desktop widths. */
+  .preview-table col {
+    width: auto !important;
+  }
+
+  .preview-table td.preview-name {
+    min-width: 130px;
+  }
 }
 
 @media (max-width: 767px) {
