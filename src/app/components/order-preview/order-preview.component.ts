@@ -11,6 +11,7 @@ import { OrderPreviewRow } from '../../models/product-group.model';
 import { environment } from '../../../environments/environment';
 import { ToastService } from '../../services/toast.service';
 import { AuthService } from '../../services/auth.service';
+import { isOrderAlreadyPlacedError } from '../../services/product-api.service';
 
 @Component({
   selector: 'app-order-preview',
@@ -133,11 +134,19 @@ export class OrderPreviewComponent implements OnInit {
       next: () => {
         this.authService.clearContactNumber();
         this.orderService.clearOrder();
-        this.router.navigate(['/order']).then(() => {
-          window.location.href = `https://wa.me/${environment.whatsappNumber}`;
-        });
+        // Leave the page on "Order Already Placed", not the product list: the
+        // in-app browser may show this same page again when the link is
+        // tapped later.
+        this.authService.markOrderPlaced({});
+        window.location.href = `https://wa.me/${environment.whatsappNumber}`;
       },
       error: (err) => {
+        if (isOrderAlreadyPlacedError(err)) {
+          // This link's order was already placed (another tab, or a resubmit).
+          this.orderService.clearOrder();
+          this.authService.markOrderPlaced(err.error);
+          return;
+        }
         console.error('Order submission failed', err);
         this.isSubmitting = false;
         this.toastService.show('Failed to submit order. Please try again.');

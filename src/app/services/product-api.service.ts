@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Product } from '../products.data';
 import { environment } from '../../environments/environment';
@@ -26,6 +26,32 @@ export interface CreateOrderPayload {
   dealerId: string;
   products: OrderProduct[];
   source: string;
+  // The link's uuid (from decrypt-payload): one link can only place one order.
+  uuid: string;
+}
+
+// An order that already exists for this link (from /balaji/order/status, or
+// the 409 body of /balaji/order).
+export interface PlacedOrder {
+  orderId?: string;
+  orderNumber?: string;
+  status?: string;
+  createdDate?: string;
+}
+
+export type OrderStatusResponse =
+  | { orderPlaced: false }
+  | ({ orderPlaced: true } & PlacedOrder);
+
+// True when /balaji/order was rejected because this link already has an order.
+export function isOrderAlreadyPlacedError(
+  err: unknown,
+): err is HttpErrorResponse & { error: PlacedOrder & { code: string } } {
+  return (
+    err instanceof HttpErrorResponse &&
+    err.status === 409 &&
+    err.error?.code === 'ORDER_ALREADY_PLACED'
+  );
 }
 
 export interface SubmitOrderResponse {
@@ -48,6 +74,10 @@ export interface OrderAcknowledgementPayload {
   orderNumber: string;
   orderDate: string;
   contactNumber: string;
+  // Dealer details shown in the WhatsApp acknowledgement message.
+  dealerPhone: string;
+  dealerCity: string;
+  dealerState: string;
   total_amount_inr: number;
   items: OrderAcknowledgementItem[];
 }
@@ -62,6 +92,13 @@ export class ProductApiService {
     return this.http.post<ProductsResponse>(
       `${this.baseUrl}/custom/balaji/products`,
       { dealerId },
+    );
+  }
+
+  getOrderStatus(uuid: string): Observable<OrderStatusResponse> {
+    return this.http.post<OrderStatusResponse>(
+      `${this.baseUrl}/custom/balaji/order/status`,
+      { uuid },
     );
   }
 

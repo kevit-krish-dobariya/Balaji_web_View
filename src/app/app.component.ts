@@ -17,7 +17,9 @@ export class AppComponent implements OnInit {
     toastVisible: this.toastService.visible$,
     toastMessage: this.toastService.message$,
     authState: this.authService.authState$,
+    placedOrder: this.authService.placedOrder$,
   });
+
 
   constructor(
     private readonly themeService: ThemeService,
@@ -25,6 +27,17 @@ export class AppComponent implements OnInit {
     private readonly orderService: OrderService,
     private readonly authService: AuthService,
   ) {}
+
+  // Salesforce sends dates as YYYY-MM-DD; shown as DD/MM/YYYY like the rest
+  // of the app. Anything else is shown as received.
+  formatOrderDate(date?: string): string | undefined {
+    const match = date?.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return match ? `${match[3]}/${match[2]}/${match[1]}` : date;
+  }
+
+  reload(): void {
+    window.location.reload();
+  }
 
   ngOnInit(): void {
     this.authService.verify();

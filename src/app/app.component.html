@@ -19,6 +19,45 @@
       </p>
     </div>
 
+    <!-- This link has already been used to place an order -->
+    <div
+      class="auth-screen auth-order-placed"
+      *ngIf="vm.authState === 'orderPlaced'"
+    >
+      <div class="auth-icon">✅</div>
+      <h2 class="auth-title">
+        Order Already Placed
+        <span class="auth-title-hi" lang="hi"
+          >इस लिंक से ऑर्डर पहले ही दिया जा चुका है</span
+        >
+      </h2>
+      <p class="auth-msg">An order has already been placed using this link.</p>
+      <div
+        class="order-placed-details"
+        *ngIf="vm.placedOrder?.orderNumber || vm.placedOrder?.createdDate"
+      >
+        <div class="order-placed-row" *ngIf="vm.placedOrder?.orderNumber">
+          <span>Order No.</span>
+          <strong>{{ vm.placedOrder?.orderNumber }}</strong>
+        </div>
+        <div class="order-placed-row" *ngIf="vm.placedOrder?.createdDate">
+          <span>Order Date</span>
+          <strong>{{ formatOrderDate(vm.placedOrder?.createdDate) }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- The order-status check failed -->
+    <div class="auth-screen auth-denied" *ngIf="vm.authState === 'error'">
+      <div class="auth-icon">⚠️</div>
+      <h2 class="auth-title">Something Went Wrong</h2>
+      <p class="auth-msg">
+        We couldn't load your order details right now.<br />Please try again
+        in a moment.
+      </p>
+      <button class="auth-btn" (click)="reload()">Try Again</button>
+    </div>
+
     <!-- Auth: phone users confirm their number via OTP first -->
     <app-otp-auth *ngIf="vm.authState === 'otp'"></app-otp-auth>
 

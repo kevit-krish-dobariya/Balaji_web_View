@@ -11,6 +11,7 @@ import {
   SubmitOrderResponse,
 } from './product-api.service';
 import { ToastService } from './toast.service';
+import { ORDER_UUID_KEY } from './auth.service';
 
 const STORAGE_KEY = 'balaji_order_quantities';
 const CART_KEY = 'balaji_cart_mode';
@@ -457,6 +458,7 @@ export class OrderService {
       dealerId: this.dealerId,
       products,
       source: 'WhatsApp',
+      uuid: sessionStorage.getItem(ORDER_UUID_KEY) ?? '',
     };
 
     return this.productApiService.submitOrder(payload).pipe(
@@ -499,6 +501,9 @@ export class OrderService {
       orderNumber,
       orderDate,
       contactNumber: sessionStorage.getItem('contactNumber') ?? '',
+      dealerPhone: sessionStorage.getItem('dealerPhone') ?? '',
+      dealerCity: sessionStorage.getItem('dealerCity') ?? '',
+      dealerState: sessionStorage.getItem('dealerState') ?? '',
       total_amount_inr: Math.round(
         previewRows.reduce((sum, row) => sum + row.amount, 0),
       ),
