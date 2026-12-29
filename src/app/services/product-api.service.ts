@@ -69,8 +69,8 @@ export interface OrderAcknowledgementItem {
 }
 
 export interface OrderAcknowledgementPayload {
-  name: string;
-  distributorName: string;
+  retailerName: string;
+  dealerName: string;
   orderNumber: string;
   orderDate: string;
   contactNumber: string;

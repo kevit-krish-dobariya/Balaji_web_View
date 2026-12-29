@@ -496,8 +496,8 @@ export class OrderService {
     ].join('/');
 
     return {
-      name: this.retailerName,
-      distributorName: this.dealerName,
+      retailerName: this.retailerName,
+      dealerName: this.dealerName,
       orderNumber,
       orderDate,
       contactNumber: sessionStorage.getItem('contactNumber') ?? '',
