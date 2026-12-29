@@ -1,0 +1,450 @@
+/* Built from the webview's own pieces: header brand row + segment chip,
+   product-card surface, consent-modal header/footer, product-total bar,
+   qty-input boxes and the green Submit button. */
+
+:host {
+  display: block;
+}
+
+.otp-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #e8edf5;
+}
+
+:host-context(.dark) .otp-page {
+  background: #0f0f0f;
+}
+
+/* ── Brand row (header.component .brand-row) ───────────────────────────── */
+
+.otp-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #ede100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.otp-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Same look as the segment filter chips. */
+.otp-brand-chip {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  font-weight: 700;
+  color: #1a3a7c;
+  white-space: nowrap;
+}
+
+/* ── Card (product-card surface) ───────────────────────────────────────── */
+
+.otp-body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px 16px 40px;
+}
+
+.otp-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+:host-context(.dark) .otp-card {
+  background: #1e1e1e;
+  border-color: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Header/footer split like the consent modal. */
+.otp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 14px;
+  border-bottom: 1.5px solid #e8eef7;
+}
+
+:host-context(.dark) .otp-card-header {
+  border-color: #2e3a4e;
+}
+
+/* Light-blue tile, same as the product image panel. */
+.otp-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f0fbff;
+  font-size: 22px;
+}
+
+:host-context(.dark) .otp-icon {
+  background: #1a2a35;
+}
+
+.otp-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #1565c0;
+}
+
+:host-context(.dark) .otp-title {
+  color: #90caf9;
+}
+
+.otp-title-hi {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+:host-context(.dark) .otp-title-hi {
+  color: #9ca3af;
+}
+
+.otp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 20px 20px;
+}
+
+.otp-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #37474f;
+}
+
+.otp-subtitle strong {
+  color: #1f8f4a;
+}
+
+:host-context(.dark) .otp-subtitle {
+  color: #cdd9e5;
+}
+
+:host-context(.dark) .otp-subtitle strong {
+  color: #4cc27a;
+}
+
+/* ── Labels (table-header style) ───────────────────────────────────────── */
+
+.otp-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+:host-context(.dark) .otp-label {
+  color: #9ca3af;
+}
+
+/* ── Locked number: styled as a disabled field (the number comes from the
+   link and can't be changed) ─────────────────────────────────────────── */
+
+.otp-number-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #eef1f5;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  cursor: not-allowed;
+}
+
+:host-context(.dark) .otp-number-bar {
+  background: #242424;
+  border-color: #3f3f3f;
+}
+
+.otp-phone {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  /* Muted like a disabled field, but still readable. iOS fades disabled
+     inputs to near-invisible unless the fill colour is set explicitly. */
+  color: #5b6779;
+  -webkit-text-fill-color: #5b6779;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+:host-context(.dark) .otp-phone {
+  color: #9aa4b2;
+  -webkit-text-fill-color: #9aa4b2;
+}
+
+.otp-lock {
+  font-size: 14px;
+  opacity: 0.55;
+}
+
+/* ── Primary button (preview Submit button) ────────────────────────────── */
+
+.otp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+/* WhatsApp glyph, white on the green button. */
+.otp-btn-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.otp-btn:hover:not(:disabled) {
+  box-shadow: 0 5px 14px rgba(46, 125, 50, 0.45);
+}
+
+.otp-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.otp-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ── OTP boxes (qty-input style) ───────────────────────────────────────── */
+
+.otp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.otp-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.otp-box {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  background: #ffffff;
+  outline: none;
+  text-align: center;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1251a3;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.otp-box.filled {
+  background: #e8f0fe;
+  border-color: #1976d2;
+}
+
+.otp-box:focus {
+  border-color: #1976d2;
+  background: #e8f0fe;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.18);
+}
+
+:host-context(.dark) .otp-box {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+  color: #90caf9;
+}
+
+:host-context(.dark) .otp-box.filled,
+:host-context(.dark) .otp-box:focus {
+  background: #0d2040;
+  border-color: #1976d2;
+}
+
+/* ── Messages ──────────────────────────────────────────────────────────── */
+
+.otp-sent-msg {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+:host-context(.dark) .otp-sent-msg {
+  background: #1b2e1d;
+  color: #81c784;
+}
+
+.otp-error {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #ffcdd2;
+  border-radius: 8px;
+  background: #fff3f3;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c62828;
+}
+
+:host-context(.dark) .otp-error {
+  background: #3a1d1d;
+  border-color: #6b2b2b;
+  color: #ff8a80;
+}
+
+/* ── Resend footer (consent-modal footer) ──────────────────────────────── */
+
+.otp-resend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1.5px solid #e8eef7;
+}
+
+:host-context(.dark) .otp-resend-row {
+  border-color: #2e3a4e;
+}
+
+.otp-attempts {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+:host-context(.dark) .otp-attempts {
+  color: #9ca3af;
+}
+
+/* Segment-chip pill. */
+.otp-link-btn {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid #1976d2;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1565c0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.otp-link-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1565c0, #1976d2);
+  color: #ffffff;
+}
+
+.otp-link-btn:disabled {
+  border-color: #e2e8f0;
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+:host-context(.dark) .otp-link-btn {
+  background: #1e293b;
+  border-color: #2e4a6e;
+  color: #90caf9;
+}
+
+:host-context(.dark) .otp-link-btn:disabled {
+  background: #2a2a2a;
+  border-color: #3a3a3a;
+  color: #666;
+}
+
+/* ── Small phones ──────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .otp-logo {
+    height: 46px;
+  }
+
+  .otp-body {
+    padding: 20px 12px 32px;
+  }
+
+  .otp-card-header {
+    padding: 16px 16px 12px;
+  }
+
+  .otp-card-body {
+    padding: 16px;
+  }
+
+  .otp-resend-row {
+    padding: 12px 16px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .otp-boxes {
+    gap: 6px;
+  }
+
+  .otp-resend-row {
+    flex-wrap: wrap;
+  }
+}

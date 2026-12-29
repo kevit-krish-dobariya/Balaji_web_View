@@ -1,0 +1,129 @@
+<div class="otp-page">
+  <!-- Same yellow brand row as the product-list header. -->
+  <header class="otp-brand">
+    <img
+      src="assets/images/balaji-new-logo.svg"
+      alt="Balaji Wafers"
+      class="otp-logo"
+    />
+    <span class="otp-brand-chip">🔒 Secure Login</span>
+  </header>
+
+  <main class="otp-body">
+    <div class="otp-card">
+      <div class="otp-card-header">
+        <div class="otp-icon">📱</div>
+        <div>
+          <h1 class="otp-title">Verify It's You</h1>
+          <p class="otp-title-hi" lang="hi">अपनी पहचान सत्यापित करें</p>
+        </div>
+      </div>
+
+      <div class="otp-card-body">
+        <p class="otp-subtitle">
+          <ng-container *ngIf="step === 'send'"
+            >We'll send a one-time password (OTP) on
+            <strong>WhatsApp</strong> to your mobile number below.</ng-container
+          >
+          <ng-container *ngIf="step === 'verify'"
+            >Enter the {{ digits.length }}-digit OTP sent on
+            <strong>WhatsApp</strong> to your mobile number.</ng-container
+          >
+        </p>
+
+        <div class="otp-number-bar">
+          <label class="otp-label" for="otp-phone">Mobile Number</label>
+          <input
+            id="otp-phone"
+            class="otp-phone"
+            type="tel"
+            [value]="displayNumber"
+            disabled
+          />
+          <span class="otp-lock" aria-hidden="true">🔒</span>
+        </div>
+
+        <button
+          *ngIf="step === 'send'"
+          class="otp-btn"
+          (click)="sendOtp()"
+          [disabled]="sending || !contactNumber"
+        >
+          <svg
+            *ngIf="!sending"
+            class="otp-btn-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+          </svg>
+          {{ sending ? "Sending OTP..." : "Send OTP" }}
+        </button>
+
+        <ng-container *ngIf="step === 'verify'">
+          <div class="otp-field">
+            <label class="otp-label" for="otp-digit-1">Enter OTP</label>
+            <div class="otp-boxes">
+              <input
+                *ngFor="
+                  let digit of digits;
+                  let i = index;
+                  trackBy: trackByIndex
+                "
+                #otpBox
+                class="otp-box"
+                [class.filled]="!!digit"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                [attr.id]="i === 0 ? 'otp-digit-1' : null"
+                [attr.autocomplete]="i === 0 ? 'one-time-code' : 'off'"
+                [attr.aria-label]="'OTP digit ' + (i + 1)"
+                [value]="digit"
+                (input)="onDigitInput(i, $event)"
+                (keydown)="onDigitKeyDown(i, $event)"
+                (paste)="onPaste(i, $event)"
+                (focus)="$any($event.target).select()"
+              />
+            </div>
+          </div>
+
+          <p class="otp-sent-msg" *ngIf="infoMsg && !errorMsg">
+            ✓ {{ infoMsg }}
+          </p>
+
+          <button
+            class="otp-btn"
+            (click)="verifyOtp()"
+            [disabled]="!otpComplete || verifying"
+          >
+            {{ verifying ? "Verifying..." : "✅ Verify OTP" }}
+          </button>
+        </ng-container>
+
+        <p class="otp-error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</p>
+      </div>
+
+      <div class="otp-resend-row" *ngIf="step === 'verify'">
+        <span class="otp-attempts">
+          {{ resendsLeft }} resend attempt{{ resendsLeft === 1 ? "" : "s" }}
+          left
+        </span>
+        <button
+          class="otp-link-btn"
+          (click)="resendOtp()"
+          [disabled]="cooldown > 0 || resendsLeft === 0 || sending"
+        >
+          <ng-container *ngIf="resendsLeft === 0">No resends left</ng-container>
+          <ng-container *ngIf="resendsLeft > 0 && cooldown > 0"
+            >Resend OTP in {{ cooldown }}s</ng-container
+          >
+          <ng-container *ngIf="resendsLeft > 0 && cooldown === 0">{{
+            sending ? "Sending..." : "↻ Resend OTP"
+          }}</ng-container>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
