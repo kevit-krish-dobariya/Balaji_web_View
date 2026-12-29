@@ -71,7 +71,10 @@ export interface OrderAcknowledgementItem {
 export interface OrderAcknowledgementPayload {
   retailerName: string;
   dealerName: string;
+  // Salesforce's order_Name (e.g. O-719734), shown on the PDF.
   orderNumber: string;
+  // Salesforce's order_ID (record id), passed on to the webhook.
+  orderId: string;
   orderDate: string;
   contactNumber: string;
   // Dealer details shown in the WhatsApp acknowledgement message.

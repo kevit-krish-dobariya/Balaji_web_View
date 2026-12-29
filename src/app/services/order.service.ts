@@ -465,7 +465,7 @@ export class OrderService {
       switchMap((response) =>
         this.productApiService
           .generateOrderAcknowledgement(
-            this.buildAcknowledgementPayload(response.order_ID, previewRows),
+            this.buildAcknowledgementPayload(response, previewRows),
           )
           .pipe(
             catchError((err) => {
@@ -485,7 +485,7 @@ export class OrderService {
   }
 
   private buildAcknowledgementPayload(
-    orderNumber: string,
+    order: SubmitOrderResponse,
     previewRows: OrderPreviewRow[],
   ): OrderAcknowledgementPayload {
     const today = new Date();
@@ -498,7 +498,8 @@ export class OrderService {
     return {
       retailerName: this.retailerName,
       dealerName: this.dealerName,
-      orderNumber,
+      orderNumber: order.order_Name,
+      orderId: order.order_ID,
       orderDate,
       contactNumber: sessionStorage.getItem('contactNumber') ?? '',
       dealerPhone: sessionStorage.getItem('dealerPhone') ?? '',
